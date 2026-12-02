@@ -2834,7 +2834,7 @@ impl<A> Ui<A> {
     }
     /// Dear ImGui (`TreeNodeGetOpen`): retrieve tree node open/close state.
     pub fn tree_node_get_open(&self, id: ImGuiID) -> bool {
-        unsafe { ImGui_TreeNodeGetOpen(id) }
+        unsafe { ImGui_TreeNodeGetOpen(id, 0) }
     }
     /// Dear ImGui (`SetKeyboardFocusHere`): focus keyboard on the next widget.
     /// Use positive `offset` to access sub components of a multiple component widget. Use -1 to access previous widget.

@@ -3909,6 +3909,7 @@ transparent! {
 }
 
 transparent! {
+    #[derive(Clone)]
     pub struct FontGlyph(ImFontGlyph);
 }
 
@@ -3985,21 +3986,22 @@ transparent! {
 
 impl FontBaked {
     /// Gets information about a glyph for a font.
-    pub fn find_glyph(&self, c: char) -> &FontGlyph {
+    pub fn find_glyph(&self, c: char) -> FontGlyph {
         unsafe {
             FontGlyph::cast(&*ImFontBaked_FindGlyph(
                 (&raw const self.0).cast_mut(),
                 ImWchar::from(c),
             ))
+            .clone()
         }
     }
 
     /// Just like `find_glyph` but doesn't use the fallback character for unavailable glyphs.
-    pub fn find_glyph_no_fallback(&self, c: char) -> Option<&FontGlyph> {
+    pub fn find_glyph_no_fallback(&self, c: char) -> Option<FontGlyph> {
         unsafe {
             let p =
                 ImFontBaked_FindGlyphNoFallback((&raw const self.0).cast_mut(), ImWchar::from(c));
-            p.as_ref().map(FontGlyph::cast)
+            p.as_ref().map(FontGlyph::cast).cloned()
         }
     }
 

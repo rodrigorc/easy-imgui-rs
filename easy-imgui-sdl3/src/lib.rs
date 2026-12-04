@@ -560,7 +560,7 @@ impl<A: Application> AppHandler<A> {
                     ping = true;
                 }
             }
-            let event = Event::from_ll(event);
+            let event = unsafe { Event::from_ll(event) };
             match event {
                 Event::Quit { .. } => res.window_closed = true,
 
